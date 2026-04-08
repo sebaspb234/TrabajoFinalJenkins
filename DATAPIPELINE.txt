@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Preparar') {
+            steps {
+               bat 'where python'
+               bat 'python --version'
+               //bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pip install pandas'
+               //bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pip install openpyxl'
+             
+            }
+        }
+        
+        stage('READ') {
+            steps {
+
+              bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\PIPELINE_ASEGURADOS\\data_read.py'
+        
+            }
+        }
+            
+             stage('TRANSFORM') {
+            steps {
+
+              bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\PIPELINE_ASEGURADOS\\data_transform.py'
+        
+            }
+        }
+             stage('EXPORT') {
+            steps {
+
+              bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\PIPELINE_ASEGURADOS\\data_transform.py'
+        
+            }
+        }
+    }
+}

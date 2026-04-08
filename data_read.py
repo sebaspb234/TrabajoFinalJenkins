@@ -1,16 +1,24 @@
 import pandas as pd
 
-# Ruta del archivo TXT
-archivo_txt = 'Asegurados.txt'
+archivo_entrada = 'superstore.csv'
+archivo_salida = 'data_raw.csv'
 
 try:
-    # Leer el archivo TXT
-    data = pd.read_csv(archivo_txt, delimiter='|')
-    
-    # Guardar los datos en un archivo CSV temporal
-    archivo_csv = 'clientes.csv'
-    data.to_csv(archivo_csv, index=False)
-    
-    print(f"Datos leídos y guardados en {archivo_csv}")
+    print("Leyendo archivo CSV...")
+
+    # Leer con encoding tolerante
+    df = pd.read_csv(archivo_entrada, encoding='latin-1')
+
+    # Limpiar nombres de columnas (espacios)
+    df.columns = df.columns.str.strip()
+
+    # Guardar copia intermedia
+    df.to_csv(archivo_salida, index=False)
+
+    print(f"Archivo leído correctamente. Filas: {len(df)}")
+    print(f"Columnas: {list(df.columns)}")
+    print(f"Guardado como {archivo_salida}")
+
 except Exception as e:
-    print(f"Error al leer el archivo: {e}")
+    print(f"Error en READ: {e}")
+    raise
