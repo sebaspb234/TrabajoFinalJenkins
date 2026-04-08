@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Preparar') {
+            steps {
+                bat '"C:\\Python313\\python.exe" -m pip install pandas'
+                bat '"C:\\Python313\\python.exe" -m pip install openpyxl'
+            }
+        }
+
+        stage('READ') {
+            steps {
+                bat '"C:\\Python313\\python.exe" data_read.py'
+            }
+        }
+
+        stage('TRANSFORM') {
+            steps {
+                bat '"C:\\Python313\\python.exe" data_transform.py'
+            }
+        }
+
+        stage('EXPORT') {
+            steps {
+                bat '"C:\\Python313\\python.exe" data_export.py'
+            }
+        }
+    }
+}
